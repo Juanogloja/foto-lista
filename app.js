@@ -4,12 +4,12 @@ const canvas = byId('canvas');
 const ctx = canvas.getContext('2d');
 const zoom = byId('zoom'), x = byId('pan-x'), y = byId('pan-y');
 const download = byId('download');
-let picture, sourceName = 'juano-labs-ejemplo', geometry, drag, loadId = 0;
+let picture, sourceName = 'frame-ready-sample', geometry, drag, loadId = 0;
 const clamp = (n,low,high) => Math.max(low,Math.min(n,high));
 function draw() {
   const [w,h] = byId('preset').value.split('x').map(Number);
   byId('size').textContent = w + ' × ' + h + ' px';
-  byId('zoom-value').textContent = Number(zoom.value).toLocaleString('es',{maximumFractionDigits:2}) + '×';
+  byId('zoom-value').textContent = Number(zoom.value).toLocaleString('en',{maximumFractionDigits:2}) + '×';
   if (canvas.width !== w) canvas.width = w;
   if (canvas.height !== h) canvas.height = h;
   ctx.clearRect(0,0,w,h);
@@ -25,27 +25,27 @@ function draw() {
 function reset() { zoom.value='1'; x.value='50'; y.value='50'; draw(); }
 function openImage(src,name,revoke = false) {
   const seq = ++loadId;
-  byId('photo-status').textContent = 'Abriendo imagen…';
+  byId('photo-status').textContent = 'Opening image…';
   const img = new Image();
   const clean = () => { if (revoke) URL.revokeObjectURL(src); };
   img.onload = () => {
     clean(); if (seq !== loadId) return;
     picture = img; sourceName = name; reset();
     download.disabled = false;
-    byId('photo-status').textContent = 'Imagen lista para ajustar.';
+    byId('photo-status').textContent = 'Image ready to crop.';
   };
-  img.onerror = () => { clean(); if (seq === loadId) byId('photo-status').textContent = 'No se pudo abrir la imagen. Prueba otro archivo.'; };
+  img.onerror = () => { clean(); if (seq === loadId) byId('photo-status').textContent = 'Could not open the image. Try another file.'; };
   img.src = src;
 }
 function loadFile(file) {
   if (!file) return;
   if (!/^image\/(png|jpeg|webp|gif|avif|bmp|x-ms-bmp)$/i.test(file.type)) {
-    byId('photo-status').textContent = 'Usa una imagen JPG, PNG, WebP, GIF, AVIF o BMP.'; return;
+    byId('photo-status').textContent = 'Choose a JPG, PNG, WebP, GIF, AVIF, or BMP image.'; return;
   }
-  if (file.size > 25 * 1024 * 1024) { byId('photo-status').textContent = 'Elige una imagen de hasta 25 MB.'; return; }
+  if (file.size > 25 * 1024 * 1024) { byId('photo-status').textContent = 'Choose an image up to 25 MB.'; return; }
   openImage(URL.createObjectURL(file), file.name.replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9_-]+/g,'-') || 'foto',true);
 }
-const sample = () => openImage('ejemplo.svg','juano-labs-ejemplo');
+const sample = () => openImage('ejemplo.svg','frame-ready-sample');
 for(const id of ['zoom','pan-x','pan-y','preset','format']) byId(id).addEventListener('input',draw);
 byId('photo-file').addEventListener('change',event => loadFile(event.target.files[0]));
 byId('sample').addEventListener('click',sample);
@@ -73,12 +73,12 @@ download.addEventListener('click',()=>{
   const name=sourceName+'-'+canvas.width+'x'+canvas.height+(format==='image/png'?'.png':'.jpg');
   try {
     canvas.toBlob(blob=>{
-      if (!blob) { byId('photo-status').textContent = 'No se pudo exportar la imagen.'; return; }
+      if (!blob) { byId('photo-status').textContent = 'Could not export the image.'; return; }
       const url=URL.createObjectURL(blob), link=document.createElement('a');
       link.href=url; link.download=name; document.body.append(link); link.click(); link.remove();
       setTimeout(()=>URL.revokeObjectURL(url),1000);
-      byId('photo-status').textContent = 'Descarga lista: ' + name;
+      byId('photo-status').textContent = 'Download ready: ' + name;
     },format,.94);
-  } catch { byId('photo-status').textContent = 'No se pudo exportar la imagen. Prueba abrir un archivo local.'; }
+  } catch { byId('photo-status').textContent = 'Could not export the image. Try a local file.'; }
 });
 draw(); sample();

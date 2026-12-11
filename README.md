@@ -1,17 +1,11 @@
-# Foto Lista
+# Frame Ready
 
-Una herramienta para encuadrar fotos en tamaños para redes.
+Try the example or select your photo, set the crop and output size, then export a PNG or JPEG. Images stay in your browser.
 
-[Probar la demo](https://juano-labs.juano-xd-gl.chatgpt.site/apps/foto-lista/index.html) · [Ver Juano Labs](https://juano-labs.juano-xd-gl.chatgpt.site/)
+[Try the live demo](https://juano-labs.juano-xd-gl.chatgpt.site/apps/foto-lista/) · [Juano Labs](https://juano-labs.juano-xd-gl.chatgpt.site/)
 
-## Cómo usarlo
+## Run it locally
 
-Sube o arrastra tu imagen, elige el tamaño, mueve el encuadre y ajusta el zoom. Escoge PNG o JPG y pulsa **Descargar imagen**.
+From this folder, run `python3 -m http.server 8080` and open http://localhost:8080/. No package install or API key is needed.
 
-## Cómo ejecutarlo
-
-Sirve esta carpeta con cualquier servidor de archivos estáticos y abre index.html. Por ejemplo, ejecuta python -m http.server 8000 desde esta carpeta y abre http://localhost:8000. No hay paso de compilación ni dependencias externas. Si activas GitHub Pages, selecciona la rama principal y la carpeta raíz (/).
-
-## Juano Labs
-
-[Instagram · @diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/)
+Made something cool? Tag **[@diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/)** on Instagram.
