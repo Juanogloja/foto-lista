@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200" role="img" aria-label="Ilustración de páramo ecuatoriano al amanecer">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#382965"/><stop offset=".62" stop-color="#ec8e7f"/><stop offset="1" stop-color="#ffd68d"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#e39186"/><stop offset="1" stop-color="#302c61"/></linearGradient><linearGradient id="land" x2="1" y2="1"><stop stop-color="#4b4d6f"/><stop offset="1" stop-color="#1f243a"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h1800v780H0z"/><circle cx="1080" cy="430" r="139" fill="#ffd78d"/>
+<g fill="#f8c693" opacity=".47"><path d="M0 205c180-55 279-25 430 24-166 17-269 21-430 0z"/><path d="M1230 286c210-82 392-47 570-26v33c-200-16-355-13-570-7z"/></g>
+<path d="m0 714 325-291 184 143 293-298 190 183 110 85 104 126 344-284 250 254v218H0z" fill="#665487"/>
+<path d="m597 476 205-208 170 164-90-34-35 29-52-46-53 48-38-14z" fill="#eac6ce"/>
+<path d="m1295 575 255-197 205 207-112-47-77 31-43-60-81 43z" fill="#9c7e9e"/>
+<path d="m0 700 179-61 221 38 203-73 214 84 194-66 217 58 331-111 241 68v170H0z" fill="#4e416e"/>
+<path d="M0 715h1800v485H0z" fill="url(#water)"/>
+<g fill="none" stroke="#ffcf98" stroke-linecap="round" opacity=".37"><path d="M857 735h416m-497 33h482m-370 50h540m-827 61h662m-493 67h415m-505 62h737" stroke-width="7"/><path d="M683 737h142m486 40h234m-950 49h268m439 110h162" stroke-width="4"/></g>
+<path d="M0 811c134 41 174 80 268 142 116 71 277 80 457 247H0zm1800 51c-96 30-199 47-280 97-46 28-89 116-224 241h504z" fill="url(#land)"/>
+<g stroke="#dbab75" stroke-width="6" fill="none" stroke-linecap="round"><path d="M166 1186q2-145-66-227m60 221q41-135 88-190m-89 184q-25-95-95-125m1682 139q17-188 70-258m-80 256q-31-104-96-170m86 164q-54-69-128-95"/></g>
+</svg>
