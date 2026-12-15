@@ -4,23 +4,33 @@ const canvas = byId('canvas');
 const ctx = canvas.getContext('2d');
 const zoom = byId('zoom'), x = byId('pan-x'), y = byId('pan-y');
 const download = byId('download');
+const framing = byId('framing'), background = byId('background'), resetButton = byId('reset');
 let picture, sourceName = 'frame-ready-sample', geometry, drag, loadId = 0;
 const clamp = (n,low,high) => Math.max(low,Math.min(n,high));
 function draw() {
+  const fit = framing.value === 'fit';
+  canvas.dataset.fit = String(fit);
   const [w,h] = byId('preset').value.split('x').map(Number);
   byId('size').textContent = w + ' × ' + h + ' px';
   byId('zoom-value').textContent = Number(zoom.value).toLocaleString('en',{maximumFractionDigits:2}) + '×';
   if (canvas.width !== w) canvas.width = w;
   if (canvas.height !== h) canvas.height = h;
   ctx.clearRect(0,0,w,h);
+  geometry = undefined;
   if (!picture) return;
-  if (byId('format').value === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,w,h); }
-  const scale = Math.max(w/picture.naturalWidth,h/picture.naturalHeight) * Number(zoom.value);
+  if (fit || byId('format').value === 'image/jpeg') {
+    ctx.fillStyle = fit ? background.value : '#ffffff';
+    ctx.fillRect(0,0,w,h);
+  }
+  const sx = w/picture.naturalWidth, sy = h/picture.naturalHeight;
+  const scale = fit ? Math.min(sx,sy) : Math.max(sx,sy) * Number(zoom.value);
   const dw = picture.naturalWidth * scale, dh = picture.naturalHeight * scale;
-  geometry = {overflowX:Math.max(0,dw-w),overflowY:Math.max(0,dh-h)};
+  if (!fit) geometry = {overflowX:Math.max(0,dw-w),overflowY:Math.max(0,dh-h)};
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(picture,-geometry.overflowX*Number(x.value)/100,-geometry.overflowY*Number(y.value)/100,dw,dh);
+  const left = fit ? (w-dw)/2 : -geometry.overflowX*Number(x.value)/100;
+  const top = fit ? (h-dh)/2 : -geometry.overflowY*Number(y.value)/100;
+  ctx.drawImage(picture,left,top,dw,dh);
 }
 function reset() { zoom.value='1'; x.value='50'; y.value='50'; draw(); }
 function openImage(src,name,revoke = false) {
@@ -32,7 +42,7 @@ function openImage(src,name,revoke = false) {
     clean(); if (seq !== loadId) return;
     picture = img; sourceName = name; reset();
     download.disabled = false;
-    byId('photo-status').textContent = 'Image ready to crop.';
+    byId('photo-status').textContent = 'Image ready.';
   };
   img.onerror = () => { clean(); if (seq === loadId) byId('photo-status').textContent = 'Could not open the image. Try another file.'; };
   img.src = src;
@@ -46,10 +56,21 @@ function loadFile(file) {
   openImage(URL.createObjectURL(file), file.name.replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9_-]+/g,'-') || 'foto',true);
 }
 const sample = () => openImage('ejemplo.svg','frame-ready-sample');
-for(const id of ['zoom','pan-x','pan-y','preset','format']) byId(id).addEventListener('input',draw);
+for(const id of ['zoom','pan-x','pan-y','preset','format','background']) byId(id).addEventListener('input',draw);
 byId('photo-file').addEventListener('change',event => loadFile(event.target.files[0]));
 byId('sample').addEventListener('click',sample);
-byId('reset').addEventListener('click',reset);
+resetButton.addEventListener('click',reset);
+function updateFraming() {
+  const fit = framing.value === 'fit';
+  drag = null;
+  for (const control of [zoom,x,y,resetButton]) control.disabled = fit;
+  byId('fit-options').hidden = !fit;
+  byId('preview-help').textContent = fit
+    ? 'The full image is centered. Choose a background color for the extra space.'
+    : 'Drag the image or adjust the position sliders.';
+  draw();
+}
+framing.addEventListener('change',updateFraming);
 const drop = byId('drop');
 drop.addEventListener('dragover',event => { event.preventDefault(); drop.dataset.active='true'; });
 drop.addEventListener('dragleave',()=>{ drop.dataset.active='false'; });
@@ -81,4 +102,4 @@ download.addEventListener('click',()=>{
     },format,.94);
   } catch { byId('photo-status').textContent = 'Could not export the image. Try a local file.'; }
 });
-draw(); sample();
+updateFraming(); sample();
