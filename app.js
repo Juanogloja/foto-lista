@@ -102,4 +102,13 @@ download.addEventListener('click',()=>{
     },format,.94);
   } catch { byId('photo-status').textContent = 'Could not export the image. Try a local file.'; }
 });
+const safeGuideToggle = byId('safe-guide-toggle');
+if (safeGuideToggle) {
+  function updateSafeGuide() {
+    byId('safe-guide').hidden = !safeGuideToggle.checked;
+    byId('safe-guide-help').hidden = !safeGuideToggle.checked;
+  }
+  safeGuideToggle.addEventListener('change',updateSafeGuide);
+  updateSafeGuide();
+}
 updateFraming(); sample();
